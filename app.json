@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Campus Crave",
+    "slug": "campus-crave",
+    "version": "1.0.0",
+    "scheme": "campuscrave",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/cheeseburger.jpg"
+    }
+  }
+}
