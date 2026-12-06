@@ -3,7 +3,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { colors, fonts, MAX_WIDTH } from '../constants/theme';
 
-export default function NavBar({ onHomePress, onMenuPress, onOrderPress, orderCount = 0 }) {
+export default function NavBar({
+  onHomePress,
+  onMenuPress,
+  onOrderPress,
+  onOrdersPress,
+  orderCount = 0,
+}) {
   const router = useRouter();
 
   function handleAboutPress() {
@@ -18,6 +24,7 @@ export default function NavBar({ onHomePress, onMenuPress, onOrderPress, orderCo
           <Pressable onPress={onHomePress}><Text style={styles.link}>Home</Text></Pressable>
           <Pressable onPress={onMenuPress}><Text style={styles.link}>Menu</Text></Pressable>
           <Pressable onPress={handleAboutPress}><Text style={styles.link}>About</Text></Pressable>
+          <Pressable onPress={onOrdersPress}><Text style={styles.link}>Order History</Text></Pressable>
           <Pressable onPress={onOrderPress} style={styles.orderLink}>
             <Text style={styles.orderText}>My Order ({orderCount})</Text>
           </Pressable>

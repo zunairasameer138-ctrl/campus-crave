@@ -23,7 +23,14 @@ export default function MenuCard({
       ) : null}
 
       {onToggleFavorite ? (
-        <Pressable style={styles.heart} onPress={onToggleFavorite} hitSlop={8}>
+        <Pressable
+          style={styles.heart}
+          onPress={(event) => {
+            event.stopPropagation();
+            onToggleFavorite();
+          }}
+          hitSlop={8}
+        >
           <Text style={[styles.heartText, isFavorite && styles.heartOn]}>
             {isFavorite ? '♥' : '♡'}
           </Text>

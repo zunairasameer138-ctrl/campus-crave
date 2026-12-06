@@ -10,8 +10,9 @@
 | `react-native-web` | Lets the same app run as a website. |
 | `expo-video` | Plays the hero video (muted, looping). |
 | `@react-native-async-storage/async-storage` | Saves favourites on the device (browser: localStorage). |
+| `@supabase/supabase-js` | Loads menu items and active categories from Supabase. |
 
-No Redux, no UI library, no backend. Plain `useState`.
+No Redux or UI library. Screen state uses plain `useState`.
 
 ## 2. Folder structure
 ```
@@ -20,6 +21,9 @@ campus-crave/
 │   ├── _layout.js          wraps all screens (hides default header)
 │   ├── index.js            "/"  home: hero + menu + order  (Assignment Q1, Q3)
 │   └── about.js            "/about"  cafe information
+│   ├── checkout.js         customer details, fulfillment, bill and RPC submission
+│   ├── confirmation.js     reloads the authenticated user's confirmed order
+│   └── orders.js           current user's order history
 ├── components/             SMALL REUSABLE PIECES
 │   ├── MenuCard.js         one food card                    (Assignment Q2)
 │   ├── NavBar.js           top bar
@@ -31,12 +35,22 @@ campus-crave/
 │   ├── Toast.js            "Added ..." message
 │   └── Footer.js           cafe info strip
 ├── data/
-│   ├── menu.js             the 5 menu items + categories
+│   ├── menu.js             canonical menu items, categories, local image assets
+│   ├── menuService.js      fetch and validate Supabase menu data
 │   └── cafeInfo.js         name, hours, contact (placeholders!)
+├── scripts/
+│   └── sync-menu.sql       guarded transaction for syncing the canonical menu
+├── supabase/migrations/
+│   └── 20261206180000_secure_checkout.sql  transactional order RPC and RLS
+├── lib/
+│   └── supabase.js         configured Supabase client
 ├── constants/theme.js      colours, fonts, max width
 ├── utils/
+│   ├── cart.js             cart quantity operations and price summary
+│   ├── checkout.js         validation, guest auth, RPC, confirmation and history reads
+│   ├── favorites.js        guest/account favorite operations
 │   ├── format.js           formatPrice(350) -> "Rs. 350"
-│   └── storage.js          save / load favourites
+│   └── storage.js          AsyncStorage for guest favorites and cart
 ├── assets/                 images (cropped from the video) + hero video
 └── docs/                   SCOPE, ARCHITECTURE, DOCUMENTATION, PART_B_ANSWERS
 ```
@@ -46,7 +60,7 @@ campus-crave/
 index.js (HomeScreen) - holds ALL the state
  ├─ NavBar
  ├─ FlatList
- │    ├─ header : Hero + title + "5 items on the menu" + SearchBar + CategoryFilter
+ │    ├─ header : Hero + title + menu count + SearchBar + CategoryFilter
  │    ├─ rows   : MenuCard x N        (or "No items found")
  │    └─ footer : OrderSummary + Footer
  ├─ Toast
@@ -56,25 +70,37 @@ index.js (HomeScreen) - holds ALL the state
 ## 4. State (all in `app/index.js`)
 | State | Type | Meaning |
 |---|---|---|
-| `count` | number | items in the order (shown as "Items: N") |
-| `total` | number | price in Rs. (shown as "Total: Rs. N") |
 | `quantities` | object `{id: qty}` | how many of each item (needed for + / - and subtotals) |
-| `favorites` | array of ids | hearted items (also saved on device) |
+| `favorites` | array of ids | hearted items (Supabase for signed-in users; device storage for guests) |
+| `cartReady` | boolean | local cart has finished loading before persistence begins |
 | `search` | string | text in the search box |
 | `category` | string | selected filter chip |
 | `message` | string | text of the toast |
+| `isLoadingMenu` | boolean | whether the Supabase menu request is pending |
+| `menuError` | string | menu fetch failure shown while local menu remains available |
+| `menuWarning` | string | indicates Supabase fields still differ from the canonical menu |
 | `surpriseOpen` | boolean | is the Surprise popup open |
 
-`visibleItems` and `orderLines` are **not** state: they are calculated from the state on every render.
+`visibleItems`, `orderLines`, `count`, and `total` are **not** state: they are calculated from the menu and current state on every render. The cart is persisted locally and is separate from finalized orders.
 
 ## 5. Data flow (props go down, handlers go up)
 ```
-data/menu.js --> index.js --filter by search+category--> FlatList --> MenuCard
+Supabase --> menuService.js --validate legacy_id/category/image--> index.js
+data/menu.js ---------------------------local image mapping--> MenuCard
+scripts/sync-menu.sql --project-owner SQL Editor--> existing menu_items rows
+index.js --filter by search+category--> FlatList --> MenuCard
 MenuCard tap     --onPress-->  handleAdd(item)  --> count, total, quantities change
 OrderSummary +/- --onIncrease/onDecrease--> handleIncrease / handleDecrease
 OrderSummary btn --onClear--> handleClear --> everything back to 0
-Heart tap        --onToggleFavorite--> handleToggleFavorite --> state + AsyncStorage
+Heart tap        --onToggleFavorite--> optimistic state + user-scoped Supabase row or guest AsyncStorage
+Cart changes     --quantity map--> summarizeCart --> live menu prices and AsyncStorage
+Checkout         --IDs + quantities--> place_order RPC --> server price lookup + atomic snapshots
+Orders route     --current session UID--> RLS-scoped orders and order_items reads
 ```
+
+Checkout stores the configured `Rs.` currency. No tax, delivery-fee, or discount
+settings exist in the project, so their current amounts are zero until configured.
+The cart remains local and is cleared only after the checkout RPC succeeds.
 
 ## 6. Component props
 | Component | Props |
@@ -92,9 +118,10 @@ Heart tap        --onToggleFavorite--> handleToggleFavorite --> state + AsyncSto
 | Decision | Reason |
 |---|---|
 | One FlatList for the whole home page | Avoids a FlatList inside a ScrollView (React Native warns about it) and keeps "Items / Total below the list" |
-| `count` and `total` kept as state | The assignment asks for it literally (see recommendation 1 in DOCUMENTATION.md) |
-| Favourites in AsyncStorage | Small, local, works offline (Part B answer b) |
-| Menu in `data/menu.js` | Simple; Part B explains how it would move to a database |
+| Count and total derived from cart quantities and menu prices | Prevents stale totals and uses current Supabase prices |
+| Guest favorites and draft cart in AsyncStorage | Persists local state without inserting finalized orders |
+| Signed-in favorites in Supabase | User-scoped queries let the existing RLS policies enforce access |
+| Menu in Supabase | Product records use `legacy_id` to match `data/menu.js`; local images remain statically required |
 | Theme in one file | Change a colour once, whole site changes |
 
 ## 8. Change log

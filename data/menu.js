@@ -12,6 +12,7 @@ export const MENU = [
     price: 350,
     category: 'Burgers',
     details: 'Beef patty, melted cheese, lettuce and tomato in a sesame bun.',
+    imageFilename: 'burger-classic.jpg',
     image: require('../assets/images/burger-classic.jpg'),
   },
   {
@@ -20,6 +21,7 @@ export const MENU = [
     price: 320,
     category: 'Sandwiches',
     details: 'Crispy chicken fillet, lettuce and creamy sauce in a toasted bun.',
+    imageFilename: 'sandwich-crispy-chicken.jpg',
     image: require('../assets/images/sandwich-crispy-chicken.jpg'),
   },
   {
@@ -27,6 +29,7 @@ export const MENU = [
     name: 'Loaded Fries',
     price: 180,
     category: 'Snacks',
+    imageFilename: 'snack-loaded-fries.jpg',
     image: require('../assets/images/snack-loaded-fries.jpg'), // no details on purpose
   },
   {
@@ -35,6 +38,7 @@ export const MENU = [
     price: 250,
     category: 'Pizza',
     details: 'Stretchy mozzarella, tomato and fresh basil.',
+    imageFilename: 'pizza-margherita.jpg',
     image: require('../assets/images/pizza-margherita.jpg'),
   },
   {
@@ -43,6 +47,7 @@ export const MENU = [
     price: 120,
     category: 'Drinks',
     details: 'Ice cold, served in a tall glass.',
+    imageFilename: 'drink-iced-cola.jpg',
     image: require('../assets/images/drink-iced-cola.jpg'),
   },
   {
@@ -51,6 +56,7 @@ export const MENU = [
     price: 480,
     category: 'Burgers',
     details: 'Two beef patties, cheddar, onion and our signature sauce.',
+    imageFilename: 'burger-double-beef.jpg',
     image: require('../assets/images/burger-double-beef.jpg'),
   },
   {
@@ -59,6 +65,7 @@ export const MENU = [
     price: 390,
     category: 'Burgers',
     details: 'Crispy chicken, spicy mayo, lettuce and pickles.',
+    imageFilename: 'burger-spicy-chicken.jpg',
     image: require('../assets/images/burger-spicy-chicken.jpg'),
   },
   {
@@ -67,6 +74,7 @@ export const MENU = [
     price: 300,
     category: 'Burgers',
     details: 'Grilled veggie patty, fresh lettuce, tomato and house sauce.',
+    imageFilename: 'burger-veggie.jpg',
     image: require('../assets/images/burger-veggie.jpg'),
   },
   {
@@ -75,6 +83,7 @@ export const MENU = [
     price: 450,
     category: 'Burgers',
     details: 'Juicy beef patty, crispy bacon, onion rings and smoky BBQ sauce.',
+    imageFilename: 'burger-bbq-bacon.jpg',
     image: require('../assets/images/burger-bbq-bacon.jpg'),
   },
   {
@@ -83,6 +92,7 @@ export const MENU = [
     price: 340,
     category: 'Sandwiches',
     details: 'Grilled chicken breast, lettuce and garlic mayo.',
+    imageFilename: 'sandwich-grilled-chicken.jpg',
     image: require('../assets/images/sandwich-grilled-chicken.jpg'),
   },
   {
@@ -91,6 +101,7 @@ export const MENU = [
     price: 380,
     category: 'Sandwiches',
     details: 'Chicken, egg, cheese, lettuce and tomato on toasted bread.',
+    imageFilename: 'sandwich-club.jpg',
     image: require('../assets/images/sandwich-club.jpg'),
   },
   {
@@ -99,6 +110,7 @@ export const MENU = [
     price: 360,
     category: 'Sandwiches',
     details: 'Crunchy chicken strips, slaw and spicy sauce in a soft wrap.',
+    imageFilename: 'sandwich-zinger-wrap.jpg',
     image: require('../assets/images/sandwich-zinger-wrap.jpg'),
   },
   {
@@ -107,6 +119,7 @@ export const MENU = [
     price: 290,
     category: 'Sandwiches',
     details: 'Melted cheese, tomato and herbs pressed in panini bread.',
+    imageFilename: 'sandwich-panini.jpg',
     image: require('../assets/images/sandwich-panini.jpg'),
   },
   {
@@ -115,6 +128,7 @@ export const MENU = [
     price: 330,
     category: 'Sandwiches',
     details: 'Tuna, mayonnaise and melted cheese on toasted bread.',
+    imageFilename: 'sandwich-tuna-melt.jpg',
     image: require('../assets/images/sandwich-tuna-melt.jpg'),
   },
   {
@@ -123,6 +137,7 @@ export const MENU = [
     price: 200,
     category: 'Snacks',
     details: 'Crispy fries tossed with spicy peri peri seasoning.',
+    imageFilename: 'snack-peri-peri-fries.jpg',
     image: require('../assets/images/snack-peri-peri-fries.jpg'),
   },
   {
@@ -131,6 +146,7 @@ export const MENU = [
     price: 240,
     category: 'Snacks',
     details: 'Golden fries topped with warm cheese sauce.',
+    imageFilename: 'snack-cheesy-fries.jpg',
     image: require('../assets/images/snack-cheesy-fries.jpg'),
   },
   {
@@ -139,6 +155,7 @@ export const MENU = [
     price: 260,
     category: 'Snacks',
     details: 'Six crispy chicken nuggets served with dip.',
+    imageFilename: 'snack-chicken-nuggets.jpg',
     image: require('../assets/images/snack-chicken-nuggets.jpg'),
   },
   {
@@ -147,6 +164,7 @@ export const MENU = [
     price: 280,
     category: 'Snacks',
     details: 'Breaded mozzarella sticks with tangy tomato dip.',
+    imageFilename: 'snack-mozzarella-sticks.jpg',
     image: require('../assets/images/snack-mozzarella-sticks.jpg'),
   },
   {
@@ -155,6 +173,7 @@ export const MENU = [
     price: 220,
     category: 'Snacks',
     details: 'Toasted bread brushed with garlic butter and herbs.',
+    imageFilename: 'snack-garlic-bread.jpg',
     image: require('../assets/images/snack-garlic-bread.jpg'),
   },
   {
@@ -163,6 +182,7 @@ export const MENU = [
     price: 280,
     category: 'Pizza',
     details: 'Tomato sauce, mozzarella and pepperoni.',
+    imageFilename: 'pizza-pepperoni.jpg',
     image: require('../assets/images/pizza-pepperoni.jpg'),
   },
   {
@@ -171,6 +191,7 @@ export const MENU = [
     price: 300,
     category: 'Pizza',
     details: 'Chicken, onions and BBQ sauce with melted cheese.',
+    imageFilename: 'pizza-bbq-chicken.jpg',
     image: require('../assets/images/pizza-bbq-chicken.jpg'),
   },
   {
@@ -179,6 +200,7 @@ export const MENU = [
     price: 290,
     category: 'Pizza',
     details: 'A rich blend of mozzarella, cheddar, parmesan and cream cheese.',
+    imageFilename: 'pizza-four-cheese.jpg',
     image: require('../assets/images/pizza-four-cheese.jpg'),
   },
   {
@@ -187,6 +209,7 @@ export const MENU = [
     price: 270,
     category: 'Pizza',
     details: 'Peppers, mushrooms, olives and sweetcorn.',
+    imageFilename: 'pizza-veggie-supreme.jpg',
     image: require('../assets/images/pizza-veggie-supreme.jpg'),
   },
   {
@@ -195,6 +218,7 @@ export const MENU = [
     price: 310,
     category: 'Pizza',
     details: 'Spiced chicken, peppers, onions and mozzarella.',
+    imageFilename: 'pizza-chicken-fajita.jpg',
     image: require('../assets/images/pizza-chicken-fajita.jpg'),
   },
   {
@@ -203,6 +227,7 @@ export const MENU = [
     price: 150,
     category: 'Drinks',
     details: 'Fresh lemon juice served chilled over ice.',
+    imageFilename: 'drink-lemonade.jpg',
     image: require('../assets/images/drink-lemonade.jpg'),
   },
   {
@@ -211,6 +236,7 @@ export const MENU = [
     price: 220,
     category: 'Drinks',
     details: 'Creamy mango smoothie blended until smooth.',
+    imageFilename: 'drink-mango-smoothie.jpg',
     image: require('../assets/images/drink-mango-smoothie.jpg'),
   },
   {
@@ -219,6 +245,7 @@ export const MENU = [
     price: 190,
     category: 'Drinks',
     details: 'Cold coffee poured over ice with milk.',
+    imageFilename: 'drink-iced-coffee.jpg',
     image: require('../assets/images/drink-iced-coffee.jpg'),
   },
   {
@@ -227,6 +254,7 @@ export const MENU = [
     price: 180,
     category: 'Drinks',
     details: 'Refreshing lime, mint and sparkling soda.',
+    imageFilename: 'drink-mint-lime-cooler.jpg',
     image: require('../assets/images/drink-mint-lime-cooler.jpg'),
   },
   {
@@ -235,6 +263,7 @@ export const MENU = [
     price: 230,
     category: 'Drinks',
     details: 'Rich chocolate ice cream shaken with chilled milk.',
+    imageFilename: 'drink-chocolate-shake.jpg',
     image: require('../assets/images/drink-chocolate-shake.jpg'),
   },
 ];

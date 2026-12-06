@@ -14,6 +14,13 @@ npx expo start      # press "w" for web
 npm run build:web   # output in /dist (deploy to Vercel or Netlify)
 ```
 
+## Supabase
+Copy `.env.example` to `.env.local` and set your project URL and publishable key.
+`.env.local` is ignored by Git. Expo includes `EXPO_PUBLIC_` values in client
+bundles, so only use a Supabase publishable key here, never a secret key.
+
+The configured client is exported from `lib/supabase.js`.
+
 ## Project documents
 Everything about the project plan is in the [`docs`](./docs) folder:
 

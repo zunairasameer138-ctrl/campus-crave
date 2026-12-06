@@ -12,6 +12,7 @@ export default function OrderSummary({
   onDecrease,
   onClear,
   onStartOrdering,
+  onCheckout,
 }) {
   return (
     <View style={styles.box}>
@@ -52,6 +53,12 @@ export default function OrderSummary({
         <Text style={styles.totalText}>Items: {count}</Text>
         <Text style={styles.totalText}>Total: {formatPrice(total)}</Text>
       </View>
+
+      {orderLines.length > 0 ? (
+        <Pressable style={styles.startButton} onPress={onCheckout}>
+          <Text style={styles.startText}>Checkout</Text>
+        </Pressable>
+      ) : null}
 
       <Pressable style={styles.clearButton} onPress={onClear}>
         <Text style={styles.clearText}>Clear Order</Text>

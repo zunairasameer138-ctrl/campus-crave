@@ -10,6 +10,9 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" options={{ title: 'Campus Crave' }} />
         <Stack.Screen name="about" options={{ title: 'About - Campus Crave' }} />
+        <Stack.Screen name="checkout" options={{ title: 'Checkout - Campus Crave' }} />
+        <Stack.Screen name="confirmation" options={{ title: 'Order Confirmation - Campus Crave' }} />
+        <Stack.Screen name="orders" options={{ title: 'Order History - Campus Crave' }} />
       </Stack>
     </>
   );
